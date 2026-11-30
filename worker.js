@@ -152,14 +152,66 @@ table,th,td{background-color:transparent}
 @keyframes walk{0%{transform:translateX(-30vw) scaleX(-1)}48%{transform:translateX(100vw) scaleX(-1)}50%{transform:translateX(100vw) scaleX(1)}98%{transform:translateX(-30vw) scaleX(1)}100%{transform:translateX(-30vw) scaleX(-1)}}
 @keyframes step{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7px) rotate(1.5deg)}}
 @media (prefers-reduced-motion:reduce){.royals,.royals .pr,.royals .cat{animation:none!important}}
+
+/* ===== v3: living kingdom, themed rooms, sign-up ===== */
+:root{--glass:rgba(255,250,253,.3);--glass-strong:rgba(255,252,254,.62)}
+header,main{backdrop-filter:blur(5px) saturate(1.2)}
+.bg-fx .scene{transition:filter 1.2s,background-position 1.4s}
+.ov{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+body.t-seeds .scene{filter:hue-rotate(-24deg) saturate(1.15);background-position:center 62%}
+body.t-seeds .ov{opacity:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 2px,transparent 2px 130px),repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 2px,transparent 2px 130px),linear-gradient(180deg,rgba(190,235,200,.18),transparent 50%,rgba(170,225,190,.3))}
+body.t-loans .scene{filter:hue-rotate(28deg);background-position:20% 30%}
+body.t-loans .ov{opacity:1;background:linear-gradient(180deg,rgba(150,120,210,.28),transparent 55%),radial-gradient(60% 40% at 80% 10%,rgba(255,236,190,.55),transparent)}
+body.t-members .scene{filter:hue-rotate(8deg) saturate(1.2);background-position:80% 40%}
+body.t-members .ov{opacity:1;background:radial-gradient(70% 50% at 20% 0,rgba(255,214,232,.5),transparent)}
+body.t-staff .scene{filter:hue-rotate(48deg) brightness(.85) saturate(1.1);background-position:50% 10%}
+body.t-staff .ov{opacity:1;background:linear-gradient(180deg,rgba(60,40,120,.45),rgba(120,70,160,.12))}
+body.t-staff .glints i{width:9px;height:9px}
+.bfly{position:absolute;top:var(--y);width:16px;height:12px;border-radius:50%;background:linear-gradient(90deg,#f7a6cb,#fff 50%,#c9b2f0);animation:bpath var(--d) linear infinite,bwing .2s ease-in-out infinite alternate}
+@keyframes bpath{0%{translate:-5vw 0}25%{translate:30vw -7vh}50%{translate:60vw 5vh}75%{translate:85vw -9vh}100%{translate:108vw 0}}
+@keyframes bwing{to{transform:scaleX(.25)}}
+.place{margin:-10px 0 14px;font:italic 600 1.08rem var(--display);color:var(--ink-soft);letter-spacing:.5px}
+.role{margin-left:6px;padding:2px 9px;border-radius:99px;background:linear-gradient(135deg,#f3a3c6,#c8a2ee);color:#fff;font-size:.72rem;font-weight:700}
+.ltabs{display:flex;gap:6px;padding:5px;margin:0 0 14px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid var(--glass-edge)}
+.ltabs button{flex:1;border:0;border-radius:99px;padding:10px;font:700 .95rem var(--body);background:none;color:var(--ink-soft);cursor:pointer;transition:all .25s}
+.ltabs button.on{background:linear-gradient(135deg,#ef8fba,#b98ae6);color:#fff;box-shadow:0 8px 18px -8px rgba(190,90,170,.8)}
+.login.su::after{content:"✿  plant your first seed  ✿"}
+.hero{display:flex;align-items:center;gap:16px;padding:16px 18px;margin-bottom:18px;border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(255,226,240,.55));border:1px solid var(--glass-edge);box-shadow:var(--shadow)}
+.hero p{margin:0 0 10px;text-shadow:none}.hero .gd{flex:0 0 min(46%,230px);width:100%;height:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stat{padding:14px;border-radius:20px;text-align:center;background:rgba(255,255,255,.68);border:1px solid var(--glass-edge);box-shadow:0 10px 24px -14px rgba(170,80,140,.5);transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}.stat i{font-style:normal;font-size:1.5rem;display:block}
+.stat b{display:block;font:700 2.1rem var(--display);color:#9b4f8c}.stat small{font-weight:700;color:var(--ink-soft)}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+h3{font:700 1.4rem var(--display);margin:6px 0 10px;text-shadow:0 0 8px #fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.seed{padding:14px;border-radius:22px;text-align:center;background:rgba(255,255,255,.72);border:1px solid var(--glass-edge);box-shadow:0 14px 30px -18px rgba(170,80,140,.6);transition:transform .3s,box-shadow .3s;animation:fade .5s ease both}
+.seed:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 20px 36px -16px rgba(170,80,140,.7)}
+.seed svg{width:72px;height:72px;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+.seed h3{margin:4px 0 4px;text-shadow:none}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;background:rgba(228,214,247,.9);color:#6d3fa8;font-size:.74rem;font-weight:700}
+.gro{display:flex;gap:4px;justify-content:center;margin:8px 0 4px}.gro i{width:20px;height:6px;border-radius:9px;background:rgba(190,150,200,.3)}.gro i.on{background:linear-gradient(90deg,#f3a3c6,#c8a2ee)}
+.pill{padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}.pill.out{background:#fde4ec;color:#b3406a}.pill.in{background:#e4f6ea;color:#2f7a4d}
+.rec{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;border-radius:16px;background:rgba(255,255,255,.68);border:1px solid var(--glass-edge);text-shadow:none}
+.wrap{background:rgba(255,255,255,.66)}.wrap td,.wrap th{text-shadow:none}
+.gd .eyes{transform-origin:70px 58px;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.gd .can{transform-origin:84px 76px;animation:pour 6s ease-in-out infinite}
+@keyframes pour{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(-20deg)}}
+.gd .drop{animation:drip 1.4s linear infinite}
+@keyframes drip{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.gd .sp1,.gd .sp2,.gd .sp3{transform-box:fill-box;transform-origin:50% 100%;animation:gro 6s ease-in-out infinite alternate}.gd .sp2{animation-delay:-2s}.gd .sp3{animation-delay:-4s}
+@keyframes gro{from{transform:scale(.6)}to{transform:scale(1.05)}}
+nav button{white-space:nowrap}
+@media(max-width:640px){.hero{flex-direction:column;text-align:center}.quick{justify-content:center}.hero .gd{flex-basis:auto;max-width:230px}}
 </style>
 </head><body>
-<div class="bg-fx" aria-hidden="true"><div class="scene"></div><div class="veil"></div><div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blooms"><b>✿</b><b>❀</b><b>✿</b><b>❀</b><b>✿</b><b>❀</b></div><div class="royals"><i class="pr"></i><i class="cat"></i><b class="heart">♡</b><b class="heart">♡</b></div></div>
+<div class="bg-fx" aria-hidden="true"><div class="scene"></div><div class="veil"></div><i class="ov"></i><i class="bfly" style="--y:30vh;--d:46s"></i><i class="bfly" style="--y:58vh;--d:62s;animation-delay:-20s,0s"></i><div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blooms"><b>✿</b><b>❀</b><b>✿</b><b>❀</b><b>✿</b><b>❀</b></div><div class="royals"><i class="pr"></i><i class="cat"></i><b class="heart">♡</b><b class="heart">♡</b></div></div>
 <header><div class="hearts" aria-hidden="true"><b>✦</b><b>♡</b><b>✧</b><b>♡</b><b>✦</b><b>♡</b><b>✧</b></div><div class="bar"><h1><span class="crest" aria-hidden="true">♛</span>Alfred’s Seed Library<span class="sp" aria-hidden="true">✨</span></h1><div id="who"></div></div><p class="tag">a royal garden of shared seeds · grow together</p><nav id="nav"></nav></header>
 <main><div id="msg"></div><div id="view">Loading…</div></main>
 <script>
 (function(){var fx=document.querySelector('.bg-fx');for(var i=0;i<14;i++){var p=document.createElement('b');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(8+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.setProperty('--sw',(20+Math.random()*50)+'px');fx.appendChild(p)}})();
-var user=null, hasStaff=true, tab='loans', data={member:[],seed:[],loan:[],staff:[]};
+var user=null,role='',hasStaff=true,tab='garden',mode='login',data={member:[],seed:[],loan:[],staff:[]};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function val(id){return document.getElementById(id).value.trim()}
 function flash(t,err){document.getElementById('msg').innerHTML=t?'<div class="msg'+(err?' err':'')+'">'+esc(t)+'</div>':''}
@@ -171,19 +223,26 @@ async function api(path,method,body){
 }
 async function load(){data=await api('/api/data')}
 async function act(fn){try{await fn()}catch(e){flash(e.message,true)}}
+var ICON={garden:'🏰',seeds:'🌱',loans:'📜',members:'🌸',staff:'🔭'};
 function nav(){
-  var T={members:'Members',seeds:'Seed varieties',loans:'Seed loans',staff:'Librarians'};
-  document.getElementById('nav').innerHTML=user?Object.keys(T).map(function(k){return '<button class="'+(k==tab?'on':'')+'" onclick="go(\''+k+'\')">'+T[k]+'</button>'}).join(''):'';
-  document.getElementById('who').innerHTML=user?esc(user)+' <button class="out" onclick="logout()">Log out</button>':'';
+  var T=role=='librarian'?{garden:'Garden',seeds:'Seed varieties',loans:'Seed loans',members:'Members',staff:'Librarians'}:{garden:'Garden',seeds:'Seed varieties'};
+  document.getElementById('nav').innerHTML=user?Object.keys(T).map(function(k){return '<button class="'+(k==tab?'on':'')+'" onclick="go(\''+k+'\')">'+ICON[k]+' '+T[k]+'</button>'}).join(''):'';
+  document.getElementById('who').innerHTML=user?esc(user)+'<span class="role">'+(role=='librarian'?'Librarian':'Gardener')+'</span> <button class="out" onclick="logout()">Log out</button>':'';
 }
 function go(t){tab=t;flash('');render()}
-function logout(){act(async function(){await api('/api/logout','POST');user=null;flash('');render()})}
+function setMode(m){mode=m;flash('');render()}
+function enter(j){user=j.user;role=j.role||'librarian';tab='garden'}
+function logout(){act(async function(){await api('/api/logout','POST');user=null;role='';mode='login';flash('');render()})}
 function doLogin(e){e.preventDefault();act(async function(){
   var j=await api('/api/login','POST',{username:val('u'),password:document.getElementById('p').value});
-  user=j.user;await load();flash('');render()})}
+  enter(j);await load();flash('Welcome back, '+user+'!');render()})}
 function doFirst(e){e.preventDefault();act(async function(){
   var j=await api('/api/register','POST',{username:val('u'),password:document.getElementById('p').value});
-  user=j.user;hasStaff=true;await load();flash('Account created.');render()})}
+  enter(j);hasStaff=true;await load();flash('Account created.');render()})}
+function doSignup(e){e.preventDefault();act(async function(){
+  var p=document.getElementById('p').value;if(p!==document.getElementById('p2').value)throw new Error('The two passwords do not match.');
+  var j=await api('/api/signup','POST',{username:val('u'),password:p});
+  enter(j);await load();flash('Welcome to the garden, '+user+'! Your account is ready.');render()})}
 function addStaff(e){e.preventDefault();act(async function(){
   await api('/api/register','POST',{username:val('u'),password:document.getElementById('p').value});
   await load();flash('Librarian account added.');render()})}
@@ -195,34 +254,55 @@ function addLoan(e){e.preventDefault();act(async function(){
   await api('/api/loans','POST',{member_id:val('m'),seed_id:val('s'),quantity:val('q')});await load();flash('Loan recorded.');render()})}
 function ret(id){act(async function(){await api('/api/loans/'+id+'/return','POST');await load();flash('Loan marked as returned.');render()})}
 function table(h,rows,empty){return '<div class="wrap"><table><tr>'+h.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+(rows||'<tr><td colspan="'+h.length+'">'+empty+'</td></tr>')+'</table></div>'}
+function plant(st){var p='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M16 40h28l-4 16H20z" fill="#e9a98a"/><rect x="14" y="36" width="32" height="6" rx="3" fill="#f2b99c"/>';
+  if(st==1)p+='<ellipse cx="30" cy="35" rx="3" ry="2" fill="#8a6a50"/>';
+  if(st>=2)p+='<path d="M30 36V20" stroke="#7fb07f" stroke-width="3" stroke-linecap="round"/><ellipse cx="23" cy="26" rx="7" ry="3.5" fill="#8fc08f" transform="rotate(-30 23 26)"/><ellipse cx="37" cy="22" rx="7" ry="3.5" fill="#8fc08f" transform="rotate(30 37 22)"/>';
+  if(st==3){for(var a=0;a<5;a++)p+='<circle cx="'+(30+Math.cos(a*1.257)*6).toFixed(1)+'" cy="'+(14+Math.sin(a*1.257)*6).toFixed(1)+'" r="4.5" fill="#f7a6cb"/>';p+='<circle cx="30" cy="14" r="3" fill="#ffe08a"/>'}
+  return p+'</svg>'}
+function seedCards(list){if(!list.length)return '<p class="note">No seeds yet.</p>';
+  var mx=Math.max.apply(null,data.seed.map(function(s){return s.available_quantity}).concat([1]));
+  return '<div class="cards">'+list.map(function(s,i){var q=s.available_quantity,r=q/mx,st=q<=0?0:r<.34?1:r<.67?2:3;
+    return '<div class="seed" style="animation-delay:'+(i*60)+'ms">'+plant(st)+'<h3>'+esc(s.seed_name)+'</h3><span class="chip">'+esc(s.seed_type||'seed')+'</span><div class="gro"><i class="'+(st>0?'on':'')+'"></i><i class="'+(st>1?'on':'')+'"></i><i class="'+(st>2?'on':'')+'"></i></div><small class="note">'+(q>0?q+' packets available':'Out of stock')+'</small></div>'}).join('')+'</div>'}
+var GD='<svg class="gd" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="140" rx="100" ry="8" fill="rgba(160,100,150,.25)"/><g class="sp1"><path d="M150 140V108" stroke="#7fb07f" stroke-width="3"/><ellipse cx="143" cy="112" rx="8" ry="4" fill="#8fc08f" transform="rotate(-30 143 112)"/><ellipse cx="157" cy="104" rx="8" ry="4" fill="#8fc08f" transform="rotate(30 157 104)"/></g><g class="sp2"><path d="M178 140V100" stroke="#7fb07f" stroke-width="3"/><circle cx="178" cy="95" r="7" fill="#f5a3c7"/><circle cx="178" cy="95" r="2.6" fill="#ffe6a8"/></g><g class="sp3"><path d="M200 140V120" stroke="#7fb07f" stroke-width="3"/><ellipse cx="200" cy="118" rx="7" ry="4" fill="#b9a2ee"/></g><path d="M52 40Q38 70 50 102H90Q102 70 88 40Z" fill="#f6a6c6"/><path d="M60 80H86L98 130H48Z" fill="#fff0f6" stroke="#f3a3c6" stroke-width="1.5"/><rect x="62" y="130" width="6" height="10" fill="#fbe3d4"/><rect x="78" y="130" width="6" height="10" fill="#fbe3d4"/><path d="M54 58l-10-4 9 10zM86 58l10-4-9 10z" fill="#fde7da"/><circle cx="70" cy="56" r="17" fill="#fde7da"/><path d="M53 55Q55 36 70 36Q86 36 87 55Q78 47 70 48Q61 47 53 55Z" fill="#f6a6c6"/><path d="M60 38l3-7 4 4 3-6 3 6 4-4 3 7z" fill="#e7c36f"/><g class="eyes"><ellipse cx="64" cy="58" rx="2" ry="2.8" fill="#b9487e"/><ellipse cx="77" cy="58" rx="2" ry="2.8" fill="#b9487e"/></g><circle cx="59" cy="63" r="3" fill="#f7b3c9" opacity=".6"/><circle cx="82" cy="63" r="3" fill="#f7b3c9" opacity=".6"/><path d="M66 64q4 3 8 0" stroke="#c0657f" fill="none" stroke-width="1.2"/><g class="can"><path d="M84 76L108 68" stroke="#fde7da" stroke-width="6" stroke-linecap="round"/><rect x="104" y="58" width="22" height="16" rx="4" fill="#b8d4f2"/><path d="M126 62l14-6" stroke="#b8d4f2" stroke-width="4" stroke-linecap="round"/><path d="M104 62q-9-6 0-12" fill="none" stroke="#b8d4f2" stroke-width="3"/></g><circle class="drop" cx="141" cy="62" r="2.4" fill="#8fc8f5"/><circle class="drop" cx="146" cy="64" r="2" fill="#8fc8f5" style="animation-delay:-.5s"/><circle class="drop" cx="138" cy="64" r="2.2" fill="#8fc8f5" style="animation-delay:-1s"/></svg>';
 function render(){
-  nav();var el=document.getElementById('view'),v='';
+  nav();var el=document.getElementById('view'),v='',lib=role=='librarian';
+  document.body.className='t-'+(user?tab:'login');
   if(!user){
-    v='<div class="login"><h2>'+(hasStaff?'Log in':'Create account')+'</h2>'+
-      (hasStaff?'':'<p class="note">No accounts yet. The first account you create will be the librarian.</p>')+
-      '<form onsubmit="'+(hasStaff?'doLogin':'doFirst')+'(event)"><input id="u" placeholder="Username" autocomplete="username" required>'+
-      '<input id="p" type="password" placeholder="Password" autocomplete="current-password" required><button>'+(hasStaff?'Log in':'Create account')+'</button></form></div>';
-  } else if(tab=='members'){
-    v='<h2>Members</h2><form onsubmit="addMember(event)"><input id="n" placeholder="Full name" required><input id="c" placeholder="Phone or email"><button>Add member</button></form>'+
+    var su=hasStaff&&mode=='signup';
+    v='<div class="login'+(su?' su':'')+'">'+(hasStaff?'<div class="ltabs"><button class="'+(su?'':'on')+'" onclick="setMode(\'login\')">Log in</button><button class="'+(su?'on':'')+'" onclick="setMode(\'signup\')">Create account</button></div>':'')+
+      '<h2>'+(!hasStaff?'Create account':su?'Join the garden':'Log in')+'</h2>'+
+      (!hasStaff?'<p class="note">No accounts yet. The first account you create will be the librarian.</p>':su?'<p class="note">Make a free account to wander the garden and browse our seed collection.</p>':'')+
+      '<form onsubmit="'+(!hasStaff?'doFirst':su?'doSignup':'doLogin')+'(event)"><input id="u" placeholder="Username" autocomplete="username" required>'+
+      '<input id="p" type="password" placeholder="Password" autocomplete="'+(su?'new-password':'current-password')+'" required>'+
+      (su?'<input id="p2" type="password" placeholder="Confirm password" autocomplete="new-password" required>':'')+
+      '<button>'+(su?'Create my account':!hasStaff?'Create account':'Log in')+'</button></form>'+
+      (hasStaff?'<p class="note">'+(su?'Already have an account? <button class="link" onclick="setMode(\'login\')">Log in</button>':'New here? <button class="link" onclick="setMode(\'signup\')">Create an account</button>')+'</p>':'')+'</div>';
+  } else if(tab=='garden'){
+    var stock=data.seed.reduce(function(a,s){return a+s.available_quantity},0),out=data.loan.filter(function(l){return !l.return_date}).length;
+    var st=[['🌱',data.seed.length,'Varieties'],['🎒',stock,'Packets in stock']].concat(lib?[['🌸',data.member.length,'Members'],['📜',out,'Loans out']]:[]);
+    v='<h2>Welcome, '+esc(user)+'</h2><p class="place">The Royal Garden</p><div class="hero"><div><p>The kingdom is in bloom. '+(lib?'Tend the seed shelves, welcome members and keep the garden journal.':'Browse our seed collection and see what is ready to plant.')+'</p><div class="quick"><button class="sm" onclick="go(\'seeds\')">🌱 Seed varieties</button>'+(lib?'<button class="sm" onclick="go(\'loans\')">📜 Record a loan</button>':'')+'</div></div>'+GD+'</div>'+
+      '<div class="stats">'+st.map(function(x){return '<div class="stat"><i>'+x[0]+'</i><b>'+x[1]+'</b><small>'+x[2]+'</small></div>'}).join('')+'</div>'+
+      (lib?'<h3>Recent loans</h3>'+(data.loan.slice(0,5).map(function(l){return '<div class="rec"><span>'+esc(l.member_name)+' · '+esc(l.seed_name)+' ×'+l.quantity+'</span><span class="pill '+(l.return_date?'in':'out')+'">'+(l.return_date?'Returned':'Out')+'</span></div>'}).join('')||'<p class="note">No loans yet.</p>'):'<h3>Blooming now</h3>'+seedCards(data.seed.filter(function(s){return s.available_quantity>0}).slice(0,4)));
+  } else if(tab=='members'&&lib){
+    v='<h2>Members</h2><p class="place">The Flower Archive</p><form onsubmit="addMember(event)"><input id="n" placeholder="Full name" required><input id="c" placeholder="Phone or email"><button>Add member</button></form>'+
       table(['ID','Name','Contact'],data.member.map(function(r){return '<tr><td>'+r.member_id+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.contact)+'</td></tr>'}).join(''),'No members yet. Add the first one above.');
   } else if(tab=='seeds'){
-    v='<h2>Seed varieties</h2><form onsubmit="addSeed(event)"><input id="n" placeholder="Seed name" required><input id="t" placeholder="Type (vegetable, herb…)"><input id="q" type="number" min="0" placeholder="Quantity" required><button>Add seed</button></form>'+
-      table(['ID','Name','Type','Available'],data.seed.map(function(r){return '<tr><td>'+r.seed_id+'</td><td>'+esc(r.seed_name)+'</td><td>'+esc(r.seed_type)+'</td><td>'+r.available_quantity+'</td></tr>'}).join(''),'No seeds yet. Add the first variety above.');
-  } else if(tab=='staff'){
-    v='<h2>Librarians</h2><form onsubmit="addStaff(event)"><input id="u" placeholder="New username" required><input id="p" type="password" placeholder="Password (6+ characters)" required><button>Add librarian</button></form>'+
+    v='<h2>Seed varieties</h2><p class="place">The Enchanted Greenhouse</p>'+(lib?'<form onsubmit="addSeed(event)"><input id="n" placeholder="Seed name" required><input id="t" placeholder="Type (vegetable, herb…)"><input id="q" type="number" min="0" placeholder="Quantity" required><button>Add seed</button></form>':'<p class="note">Visit a librarian to borrow seeds from the shelves below.</p>')+seedCards(data.seed);
+  } else if(tab=='staff'&&lib){
+    v='<h2>Librarians</h2><p class="place">The Garden Observatory</p><form onsubmit="addStaff(event)"><input id="u" placeholder="New username" required><input id="p" type="password" placeholder="Password (6+ characters)" required><button>Add librarian</button></form>'+
       table(['Username'],data.staff.map(function(r){return '<tr><td>'+esc(r.username)+'</td></tr>'}).join(''),'');
-  } else {
+  } else if(lib){
     var mo=data.member.map(function(m){return '<option value="'+m.member_id+'">'+esc(m.name)+'</option>'}).join('');
     var so=data.seed.filter(function(s){return s.available_quantity>0}).map(function(s){return '<option value="'+s.seed_id+'">'+esc(s.seed_name)+' ('+s.available_quantity+' left)</option>'}).join('');
     var rows=data.loan.map(function(l){
-      return '<tr><td>'+l.loan_id+'</td><td>'+esc(l.member_name)+'</td><td>'+esc(l.seed_name)+'</td><td>'+l.quantity+'</td><td>'+l.loan_date+'</td><td>'+(l.return_date||'Out')+'</td><td>'+(l.return_date?'':'<button class="sm" onclick="ret('+l.loan_id+')">Mark returned</button>')+'</td></tr>'}).join('');
-    v='<h2>Seed loans</h2><form onsubmit="addLoan(event)"><select id="m" required><option value="">Member</option>'+mo+'</select><select id="s" required><option value="">Seed</option>'+so+'</select><input id="q" type="number" min="1" placeholder="Quantity" required><button>Record loan</button></form>'+
+      return '<tr><td>'+l.loan_id+'</td><td>'+esc(l.member_name)+'</td><td>'+esc(l.seed_name)+'</td><td>'+l.quantity+'</td><td>'+l.loan_date+'</td><td><span class="pill '+(l.return_date?'in':'out')+'">'+(l.return_date||'Out')+'</span></td><td>'+(l.return_date?'':'<button class="sm" onclick="ret('+l.loan_id+')">Mark returned</button>')+'</td></tr>'}).join('');
+    v='<h2>Seed loans</h2><p class="place">The Royal Garden Journal</p><form onsubmit="addLoan(event)"><select id="m" required><option value="">Member</option>'+mo+'</select><select id="s" required><option value="">Seed</option>'+so+'</select><input id="q" type="number" min="1" placeholder="Quantity" required><button>Record loan</button></form>'+
       table(['Loan','Member','Seed','Qty','Loaned','Returned',''],rows,'No loans yet. Add a member and a seed first, then record a loan.');
   }
   if(el.dataset.last!==v){el.innerHTML=v;el.dataset.last=v}
 }
 (async function(){
-  try{var j=await api('/api/me');user=j.user;hasStaff=j.hasStaff;if(user)await load()}catch(e){}
+  try{var j=await api('/api/me');user=j.user;role=j.role||'';hasStaff=j.hasStaff;if(user)await load()}catch(e){}
   render();
   setInterval(function(){var a=document.activeElement&&document.activeElement.tagName;
     if(user&&a!='INPUT'&&a!='SELECT'){load().then(render).catch(function(){})}},10000);
@@ -253,6 +333,7 @@ async function init(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS seed_variety (seed_id INTEGER PRIMARY KEY AUTOINCREMENT, seed_name TEXT NOT NULL, seed_type TEXT, available_quantity INTEGER NOT NULL DEFAULT 0 CHECK (available_quantity >= 0))'),
     db.prepare('CREATE TABLE IF NOT EXISTS seed_loan (loan_id INTEGER PRIMARY KEY AUTOINCREMENT, member_id INTEGER NOT NULL REFERENCES member(member_id), seed_id INTEGER NOT NULL REFERENCES seed_variety(seed_id), loan_date TEXT NOT NULL DEFAULT (date(\'now\')), return_date TEXT, quantity INTEGER NOT NULL CHECK (quantity > 0))'),
   ]);
+  try { await db.prepare("ALTER TABLE staff ADD COLUMN role TEXT NOT NULL DEFAULT 'librarian'").run(); } catch (e) { /* column already exists */ }
   ready = true;
 }
 
@@ -279,15 +360,17 @@ async function handleApi(req, env, url) {
   const path = url.pathname;
   const user = await currentUser(req, db);
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
-  const staffCount = (await db.prepare('SELECT COUNT(*) AS n FROM staff').first()).n;
+  const role = user ? ((await db.prepare('SELECT role FROM staff WHERE username = ?').bind(user).first()) || {}).role || 'librarian' : null;
+  const isLib = role === 'librarian';
+  const staffCount = (await db.prepare("SELECT COUNT(*) AS n FROM staff WHERE role = 'librarian'").first()).n;
 
-  if (path === '/api/me') return json({ user, hasStaff: staffCount > 0 });
+  if (path === '/api/me') return json({ user, role, hasStaff: staffCount > 0 });
 
   if (path === '/api/login' && req.method === 'POST') {
     const u = String(body.username || '').trim().toLowerCase();
     const row = await db.prepare('SELECT * FROM staff WHERE username = ?').bind(u).first();
     if (!row || (await hashPw(String(body.password || ''), row.salt)) !== row.hash) return fail('Wrong username or password.', 401);
-    return json({ user: u }, 200, await newSession(db, u));
+    return json({ user: u, role: row.role || 'librarian' }, 200, await newSession(db, u));
   }
   if (path === '/api/logout' && req.method === 'POST') {
     const sid = getCookie(req, 'sid');
@@ -295,24 +378,44 @@ async function handleApi(req, env, url) {
     return json({ ok: true }, 200, { 'set-cookie': 'sid=; Path=/; Max-Age=0' });
   }
   if (path === '/api/register' && req.method === 'POST') {
-    if (staffCount > 0 && !user) return fail('Only a logged-in librarian can add accounts.', 403);
+    if (staffCount > 0 && !(user && isLib)) return fail('Only a logged-in librarian can add librarian accounts.', 403);
     const u = String(body.username || '').trim().toLowerCase().slice(0, 50);
     const p = String(body.password || '');
     if (!u || p.length < 6) return fail('Enter a username and a password of at least 6 characters.');
     if (await db.prepare('SELECT 1 FROM staff WHERE username = ?').bind(u).first()) return fail('That username is taken.');
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
-    await db.prepare('INSERT INTO staff (username, salt, hash) VALUES (?, ?, ?)').bind(u, salt, await hashPw(p, salt)).run();
-    return json({ user: user || u }, 200, user ? {} : await newSession(db, u));
+    await db.prepare("INSERT INTO staff (username, salt, hash, role) VALUES (?, ?, ?, 'librarian')").bind(u, salt, await hashPw(p, salt)).run();
+    return json({ user: user || u, role: 'librarian' }, 200, user ? {} : await newSession(db, u));
+  }
+
+  if (path === '/api/signup' && req.method === 'POST') {
+    // Public sign-up: creates a limited "gardener" account (can browse seeds only).
+    if (user) return fail('You are already logged in.');
+    if (staffCount === 0) return fail('The library is not set up yet. The first account must be created by the librarian.');
+    const u = String(body.username || '').trim().toLowerCase();
+    const p = String(body.password || '');
+    if (!/^[a-z0-9_.-]{3,30}$/.test(u)) return fail('Username must be 3 to 30 characters: letters, numbers, dot, dash or underscore.');
+    if (p.length < 6) return fail('Password must be at least 6 characters.');
+    if (await db.prepare('SELECT 1 FROM staff WHERE username = ?').bind(u).first()) return fail('That username is taken.');
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    await db.prepare("INSERT INTO staff (username, salt, hash, role) VALUES (?, ?, ?, 'gardener')").bind(u, salt, await hashPw(p, salt)).run();
+    return json({ user: u, role: 'gardener' }, 200, await newSession(db, u));
   }
 
   if (!user) return fail('Please log in.', 401);
+
+  if (path === '/api/data' && !isLib) {
+    const seed = await db.prepare('SELECT * FROM seed_variety ORDER BY seed_id').all();
+    return json({ member: [], seed: seed.results, loan: [], staff: [] });
+  }
+  if (!isLib) return fail('Librarians only.', 403);
 
   if (path === '/api/data') {
     const [member, seed, loan, staff] = await Promise.all([
       db.prepare('SELECT * FROM member ORDER BY member_id').all(),
       db.prepare('SELECT * FROM seed_variety ORDER BY seed_id').all(),
       db.prepare('SELECT l.*, m.name AS member_name, s.seed_name FROM seed_loan l JOIN member m ON m.member_id = l.member_id JOIN seed_variety s ON s.seed_id = l.seed_id ORDER BY (l.return_date IS NOT NULL), l.loan_id DESC').all(),
-      db.prepare('SELECT username FROM staff ORDER BY username').all(),
+      db.prepare("SELECT username FROM staff WHERE role = 'librarian' ORDER BY username").all(),
     ]);
     return json({ member: member.results, seed: seed.results, loan: loan.results, staff: staff.results });
   }
