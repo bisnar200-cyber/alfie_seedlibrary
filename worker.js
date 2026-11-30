@@ -137,6 +137,21 @@ body:has(.login) main{max-width:460px;margin-top:6vh;padding:34px 30px 26px}
 @media (max-width:640px){body:has(.login) main{margin:14px 10px 240px;padding:28px 20px 22px}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.petal,.glints{display:none}}
+
+/* ---- see-through glass + walking royals ---- */
+:root{--glass:rgba(255,250,253,.14);--glass-strong:rgba(255,252,254,.3)}
+.bg-fx .veil{background:linear-gradient(180deg,transparent 60%,rgba(240,218,246,.25))!important}
+header,main{backdrop-filter:blur(3px) saturate(1.15);box-shadow:0 10px 30px -18px rgba(160,70,130,.45)}
+header::before{background:linear-gradient(120deg,rgba(255,214,232,.12),rgba(228,214,247,.1) 50%,rgba(212,232,251,.1))}
+main h2,main label,main td,main th,header p,.login p,main p{text-shadow:0 0 6px #fff,0 0 12px rgba(255,255,255,.9)}
+input,select,textarea{background:rgba(255,255,255,.55)!important}
+table,th,td{background-color:transparent}
+.royals{right:auto!important;left:0;animation:walk 36s linear infinite}
+.royals .pr{animation:step .55s ease-in-out infinite alternate!important}
+.royals .cat{animation:step .4s ease-in-out infinite alternate!important}
+@keyframes walk{0%{transform:translateX(-30vw) scaleX(-1)}48%{transform:translateX(100vw) scaleX(-1)}50%{transform:translateX(100vw) scaleX(1)}98%{transform:translateX(-30vw) scaleX(1)}100%{transform:translateX(-30vw) scaleX(-1)}}
+@keyframes step{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.royals,.royals .pr,.royals .cat{animation:none!important}}
 </style>
 </head><body>
 <div class="bg-fx" aria-hidden="true"><div class="scene"></div><div class="veil"></div><div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blooms"><b>✿</b><b>❀</b><b>✿</b><b>❀</b><b>✿</b><b>❀</b></div><div class="royals"><i class="pr"></i><i class="cat"></i><b class="heart">♡</b><b class="heart">♡</b></div></div>
