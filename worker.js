@@ -326,6 +326,20 @@ body:has(.login) main{backdrop-filter:blur(3px) saturate(1.35)!important;-webkit
 header{backdrop-filter:blur(3px) saturate(1.3)!important;-webkit-backdrop-filter:blur(3px) saturate(1.3)!important}
 @media(min-width:701px){body:has(.login) .royals{opacity:.9}}
 @media(max-width:700px){#pz{width:88px}#kt{width:58px}body:has(.login) .royals{opacity:.55}}
+
+.wk .fl{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 5px 6px rgba(150,60,120,.3))}
+@media(max-width:700px){
+body.perch .wk{z-index:2}
+body:has(.login) .royals{display:none}
+body:has(.login) header{padding:10px 14px 8px;margin-top:8px}
+body:has(.login) header h1{font-size:1.45rem}
+body:has(.login) header .tag{font-size:.88rem;margin:2px 0 0;line-height:1.25}
+body:has(.login) main{margin-top:36vh;padding:30px 16px 16px}
+.login::before{position:absolute;top:-24px;left:50%;margin:0 0 0 -22px;width:44px;height:44px;line-height:42px;font-size:21px}
+.login .ltabs{margin-bottom:8px}.login h2{font-size:1.5rem;margin:2px 0}.login .note{margin:2px 0 8px;font-size:.9rem}
+.login input{min-height:46px}.login form button{min-height:48px}.login form{gap:9px}
+}
+@media(max-width:700px){.cld{display:none}}
 </style>
 </head><body>
 <div class="bg-fx" aria-hidden="true"><div class="scene"></div><div class="veil"></div><i class="ov"></i><i class="bfly" style="--y:30vh;--d:46s"></i><i class="bfly" style="--y:58vh;--d:62s;animation-delay:-20s,0s"></i><div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blooms"><b>✿</b><b>❀</b><b>✿</b><b>❀</b><b>✿</b><b>❀</b></div><div class="royals"><i class="pr"></i><i class="cat"></i><b class="heart">♡</b><b class="heart">♡</b></div></div>
@@ -441,7 +455,7 @@ var fx=document.querySelector('.bg-fx'),hd=document.querySelector('header');if(!
 var CL=['#ff8fc0','#c9a0ff','#ffd66b','#8fd0ff','#ff6fa8','#ffffff'],o='<div class="aur"></div><i class="shoot"></i>';
 for(var i=0;i<(small?10:18);i++)o+='<i class="orb" style="left:'+r(2,96).toFixed(1)+'%;top:'+r(35,95).toFixed(1)+'%;--s:'+r(6,13).toFixed(0)+'px;--c:'+CL[i%6]+';--d:'+r(4,9).toFixed(1)+'s;animation-delay:-'+r(0,8).toFixed(1)+'s"></i>';
 for(i=0;i<(small?7:13);i++)o+='<b class="str" style="left:'+r(2,96).toFixed(1)+'%;top:'+r(2,34).toFixed(1)+'%;font-size:'+r(9,16).toFixed(0)+'px;animation-delay:-'+r(0,3).toFixed(1)+'s">'+(i%2?'✦':'✧')+'</b>';
-var cs='<svg class="cld" style="--t:%;--w:30vw;--d:D" viewBox="0 0 320 130"><g fill="#fff" fill-opacity=".92"><circle cx="70" cy="86" r="36"/><circle cx="118" cy="60" r="48"/><circle cx="182" cy="62" r="52"/><circle cx="240" cy="88" r="34"/><rect x="40" y="86" width="230" height="36" rx="18" fill="#ffe6f1"/></g></svg>';
+var cs='<svg class="cld" style="--t:%;--w:30vw;--d:D" viewBox="0 0 320 130"><g fill="#fff" fill-opacity=".92"><circle cx="70" cy="86" r="36"/><circle cx="118" cy="60" r="48"/><circle cx="182" cy="62" r="52"/><circle cx="240" cy="88" r="34"/><rect x="40" y="86" width="230" height="36" rx="18"/></g></svg>';
 [['4','160s'],['18','210s;animation-delay:-80s'],['10','260s;animation-delay:-170s']].forEach(function(c){o+=cs.replace('%',c[0]+'%').replace('D',c[1])});
 fx.insertAdjacentHTML('beforeend',o);
 // foreground flowers
@@ -481,6 +495,8 @@ function loop(t){var dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
 set('walk');tx=W*.22;requestAnimationFrame(function(t){t0=t;setTimeout(function(){requestAnimationFrame(loop)},1600)});
 document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.target.closest('button,input,select,a,label'))return;tx=Math.max(10,Math.min(W-ew-10,e.clientX-ew/2));dir=tx>ex?1:-1;after='hop';set('run')});
 })();
+(function(){var ws=document.querySelectorAll('.wk');function perch(){var m=document.querySelector('main'),on=innerWidth<700&&document.querySelector('.login');document.body.classList.toggle('perch',!!on);var b=on?(innerHeight-m.getBoundingClientRect().top-8)+'px':'';ws.forEach(function(w){w.style.bottom=b})}
+setInterval(perch,250);addEventListener('resize',perch);perch()})();
 </script></body></html>`;
 
 const enc = new TextEncoder();
