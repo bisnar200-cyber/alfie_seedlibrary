@@ -340,6 +340,29 @@ body:has(.login) main{margin-top:36vh;padding:30px 16px 16px}
 .login input{min-height:46px}.login form button{min-height:48px}.login form{gap:9px}
 }
 @media(max-width:700px){.cld{display:none}}
+
+/* ===== v6: tidy-up + sky floaters ===== */
+.lgd .br{z-index:0;width:104px;height:90px}
+.lgd .tl{left:-38px;top:-34px}.lgd .rb{right:-38px;bottom:-36px}
+body.perch .wk ellipse{opacity:0}
+@media(max-width:700px){
+.login::before{position:static!important;display:block;margin:-8px auto 6px!important;width:46px!important;height:46px!important;line-height:44px!important;font-size:22px!important}
+body:has(.login) main{padding-top:26px}
+.login .ltabs{margin-top:2px}
+.lgd .br{width:84px;height:72px}.lgd .tl{left:-30px;top:-30px}.lgd .rb{right:-30px;bottom:-30px}
+}
+.fly{position:fixed;left:0;top:0;z-index:1;pointer-events:none;will-change:transform}
+.fp{width:92px}.fk{width:60px}.fly .fl{transition:transform .8s ease;transform-origin:50% 50%;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 6px 10px rgba(150,80,200,.3))}.fly svg{display:block;width:100%;height:auto;overflow:visible}
+.wgl{transform-origin:33px 50px;animation:wfl .55s ease-in-out infinite alternate}.wgc{transform-origin:17px 22px;animation:wfl .4s ease-in-out infinite alternate}
+@keyframes wfl{from{transform:scaleX(.55)}to{transform:scaleX(1.05)}}
+.fly .lf{animation:fa1 2.6s ease-in-out infinite alternate}.fly .lb{animation:fa2 3s ease-in-out infinite alternate}
+.fly .af{animation:wavea .9s ease-in-out infinite alternate}.fly .ab{transform-origin:25px 47px;animation:fa3 2.2s ease-in-out infinite alternate}
+@keyframes fa1{from{transform:rotate(8deg)}to{transform:rotate(28deg)}}@keyframes fa2{from{transform:rotate(-4deg)}to{transform:rotate(-24deg)}}@keyframes fa3{from{transform:rotate(95deg)}to{transform:rotate(135deg)}}
+.fly .cb{animation:cbob 1.6s ease-in-out infinite alternate}@keyframes cbob{to{transform:translateY(-4px) rotate(-3deg)}}
+.fsp{position:fixed;z-index:1;pointer-events:none;color:#fff;text-shadow:0 0 8px #ff9fd0,0 0 14px #b9a2ff;animation:fsp 1.6s ease-out forwards}
+@keyframes fsp{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(24px) scale(1.2) rotate(90deg)}}
+@media(max-width:700px){.fp{width:62px}.fk{width:40px}}
+@media (prefers-reduced-motion:reduce){.fly,.fsp{display:none}}
 </style>
 </head><body>
 <div class="bg-fx" aria-hidden="true"><div class="scene"></div><div class="veil"></div><i class="ov"></i><i class="bfly" style="--y:30vh;--d:46s"></i><i class="bfly" style="--y:58vh;--d:62s;animation-delay:-20s,0s"></i><div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="blooms"><b>✿</b><b>❀</b><b>✿</b><b>❀</b><b>✿</b><b>❀</b></div><div class="royals"><i class="pr"></i><i class="cat"></i><b class="heart">♡</b><b class="heart">♡</b></div></div>
@@ -497,6 +520,29 @@ document.addEventListener('pointerdown',function(e){if(e.target.closest&&e.targe
 })();
 (function(){var ws=document.querySelectorAll('.wk');function perch(){var m=document.querySelector('main'),on=innerWidth<700&&document.querySelector('.login');document.body.classList.toggle('perch',!!on);var b=on?(innerHeight-m.getBoundingClientRect().top-8)+'px':'';ws.forEach(function(w){w.style.bottom=b})}
 setInterval(perch,250);addEventListener('resize',perch);perch()})();
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var hd=document.querySelector('header'),ps=document.querySelector('#pz svg'),ks=document.querySelector('#kt svg');if(!hd||!ps||!ks)return;
+var WP='<g class="wgl"><path d="M33 48Q6 14 0 40Q6 62 33 56Z" fill="rgba(190,225,255,.75)" stroke="#fff" stroke-width="1"/><path d="M33 52Q14 40 8 44" stroke="#fff" fill="none" opacity=".8"/></g><g class="wgl" style="animation-delay:-.2s"><path d="M37 48Q64 14 70 40Q64 62 37 56Z" fill="rgba(255,200,230,.75)" stroke="#fff" stroke-width="1"/></g>';
+var WC='<g class="wgc"><path d="M18 22Q4 6 1 17Q5 30 18 27Z" fill="rgba(190,225,255,.8)" stroke="#fff" stroke-width=".8"/></g>';
+var MP={'#f9a8cf':'#cdb6ff','#f48fb8':'#b6a0f5','#ffc9e2':'#dcd0ff','#ec5f9a':'#8f7be8','#f06aa6':'#7f9bf0','#ffe3ef':'#e6dcff','#ffd9ea':'#d9ccff','#ffb3d1':'#c3b3f7'};
+function mk(cls,src,wing,alt){var d=document.createElement('div');d.className='fly '+cls;var f=document.createElement('div');f.className='fl';var s=src.cloneNode(true);if(alt){var h=s.outerHTML;for(var k in MP)h=h.split(k).join(MP[k]);var tmp=document.createElement('div');tmp.innerHTML=h;s=tmp.firstChild}var sh=s.querySelector('ellipse');if(sh)sh.remove();s.insertAdjacentHTML('afterbegin',wing);f.appendChild(s);d.appendChild(f);hd.insertAdjacentElement('beforebegin',d);return d}
+var pairs=[{ph:0,sp:1,P:mk('fp',ps,WP),K:mk('fk',ks,WC)},{ph:2.7,sp:.78,P:mk('fp fp2',ps,WP,1),K:mk('fk fk2',ks,WC,1)}];
+pairs.forEach(function(p){p.pf=p.P.firstChild;p.kf=p.K.firstChild;p.f=0;p.kfc=0});
+var last=0;
+function frame(t){var W=innerWidth,H=innerHeight,small=W<700;
+ pairs.forEach(function(p,i){var tt=t*p.sp,pw=p.P.offsetWidth||90,kw=p.K.offsetWidth||58;
+  var ang=tt/23000+p.ph,px=W*(.5+.42*Math.sin(ang))-pw/2,
+      py=H*(small?.14+.05*Math.sin(tt/8500+p.ph):.3+.2*Math.sin(tt/8500+p.ph*1.7))+8*Math.sin(t/1100+p.ph),vx=Math.cos(ang),face=vx>=0?1:-1;
+  if(p.f!==face){p.f=face;p.pf.style.transform='scaleX('+face+')'}
+  p.P.style.transform='translate3d('+px.toFixed(1)+'px,'+py.toFixed(1)+'px,0) rotate('+(vx*4).toFixed(1)+'deg)';
+  var a=t/1500+p.ph*2,cx=px+pw/2+Math.cos(a)*pw*.95-kw/2,cy=py+pw*.55+Math.sin(a)*pw*.3,cf=Math.sin(a)<0?1:-1;
+  if(p.kfc!==cf){p.kfc=cf;p.kf.style.transform='scaleX('+cf+')'}
+  p.K.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0) rotate('+(Math.cos(a)*6).toFixed(1)+'deg)';
+  p.K.style.zIndex=Math.sin(a)>0?1:0;
+  if(t-last>380&&i==Math.floor(t/380)%2){var s=document.createElement('i');s.className='fsp';s.textContent=Math.random()<.5?'✦':'✧';s.style.cssText='left:'+(px+pw*(face>0?.1:.8)).toFixed(0)+'px;top:'+(py+pw*.9).toFixed(0)+'px;font-size:'+(10+Math.random()*8).toFixed(0)+'px';document.body.appendChild(s);setTimeout(function(){s.remove()},1700);last=t}});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
+
 </script></body></html>`;
 
 const enc = new TextEncoder();
