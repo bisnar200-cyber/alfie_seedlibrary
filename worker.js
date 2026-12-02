@@ -107,6 +107,7 @@ form button:hover,button.sm:hover{transform:translateY(-2px)}
 form button:hover::after,button.sm:hover::after{left:130%}
 form button:active,button.sm:active{transform:translateY(0) scale(.98)}
 button.sm{position:relative;overflow:hidden;font:700 .82rem var(--body);padding:6px 14px;border:0;border-radius:999px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#9ec5f0,#b49be8);box-shadow:0 6px 14px -8px rgba(110,110,200,.8)}
+button.sm.del{background:linear-gradient(135deg,#f4a0bd,#e0709a)}
 .link{background:none;border:0;color:var(--leaf);text-decoration:underline;cursor:pointer;padding:0}
 @media (max-width:640px){form{padding:12px}form button{width:100%}input,select{flex-basis:100%}}
 
@@ -370,7 +371,7 @@ body:has(.login) main{padding-top:26px}
 <main><div id="msg"></div><div id="view">Loading…</div></main>
 <script>
 (function(){var fx=document.querySelector('.bg-fx');for(var i=0;i<14;i++){var p=document.createElement('b');p.className='petal';p.style.left=(Math.random()*100)+'%';p.style.animationDuration=(8+Math.random()*10)+'s';p.style.animationDelay=(-Math.random()*14)+'s';p.style.setProperty('--sw',(20+Math.random()*50)+'px');fx.appendChild(p)}})();
-var user=null,role='',hasStaff=true,tab='garden',mode='login',data={member:[],seed:[],loan:[],staff:[]};
+var editing=null,user=null,role='',hasStaff=true,tab='garden',mode='login',data={member:[],seed:[],loan:[],staff:[]};
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function val(id){return document.getElementById(id).value.trim()}
 function flash(t,err){document.getElementById('msg').innerHTML=t?'<div class="msg'+(err?' err':'')+'">'+esc(t)+'</div>':''}
@@ -388,7 +389,7 @@ function nav(){
   document.getElementById('nav').innerHTML=user?Object.keys(T).map(function(k){return '<button class="'+(k==tab?'on':'')+'" onclick="go(\''+k+'\')">'+ICON[k]+' '+T[k]+'</button>'}).join(''):'';
   document.getElementById('who').innerHTML=user?esc(user)+'<span class="role">'+(role=='librarian'?'Librarian':'Gardener')+'</span> <button class="out" onclick="logout()">Log out</button>':'';
 }
-function go(t){tab=t;flash('');render()}
+function go(t){editing=null;tab=t;flash('');render()}
 function setMode(m){mode=m;flash('');render()}
 function enter(j){user=j.user;role=j.role||'librarian';tab='garden'}
 function logout(){act(async function(){await api('/api/logout','POST');user=null;role='';mode='login';flash('');render()})}
@@ -418,10 +419,32 @@ function plant(st){var p='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M
   if(st>=2)p+='<path d="M30 36V20" stroke="#7fb07f" stroke-width="3" stroke-linecap="round"/><ellipse cx="23" cy="26" rx="7" ry="3.5" fill="#8fc08f" transform="rotate(-30 23 26)"/><ellipse cx="37" cy="22" rx="7" ry="3.5" fill="#8fc08f" transform="rotate(30 37 22)"/>';
   if(st==3){for(var a=0;a<5;a++)p+='<circle cx="'+(30+Math.cos(a*1.257)*6).toFixed(1)+'" cy="'+(14+Math.sin(a*1.257)*6).toFixed(1)+'" r="4.5" fill="#f7a6cb"/>';p+='<circle cx="30" cy="14" r="3" fill="#ffe08a"/>'}
   return p+'</svg>'}
-function seedCards(list){if(!list.length)return '<p class="note">No seeds yet.</p>';
+function edM(i){editing={t:'m',id:i};render()}
+function edS(i){editing={t:'s',id:i};render()}
+function edL(i){editing={t:'l',id:i};render()}
+function cancelEd(){editing=null;render()}
+function saveM(i){act(async function(){await api('/api/members/'+i+'/update','POST',{name:val('en'),contact:val('ec')});editing=null;await load();flash('Member updated.');render()})}
+function delM(i){if(!confirm('Delete this member? Their returned loan history will be removed too.'))return;act(async function(){await api('/api/members/'+i+'/delete','POST');editing=null;await load();flash('Member deleted.');render()})}
+function saveS(i){act(async function(){await api('/api/seeds/'+i+'/update','POST',{seed_name:val('en'),seed_type:val('et'),qty:val('eq')});editing=null;await load();flash('Seed variety updated.');render()})}
+function delS(i){if(!confirm('Delete this seed variety? Its returned loan history will be removed too.'))return;act(async function(){await api('/api/seeds/'+i+'/delete','POST');editing=null;await load();flash('Seed variety deleted.');render()})}
+function saveL(i){act(async function(){await api('/api/loans/'+i+'/update','POST',{member_id:val('em'),quantity:val('eq')});editing=null;await load();flash('Loan updated.');render()})}
+function delL(i){if(!confirm('Delete this loan record? If it is still out, the seeds go back on the shelf.'))return;act(async function(){await api('/api/loans/'+i+'/delete','POST');editing=null;await load();flash('Loan deleted.');render()})}
+function eBtns(e,d){return '<button class="sm" onclick="'+e+'">Edit</button> <button class="sm del" onclick="'+d+'">Delete</button>'}
+function sBtns(s){return '<button class="sm" onclick="'+s+'">Save</button> <button class="sm" onclick="cancelEd()">Cancel</button>'}
+function memberRow(r){
+  if(editing&&editing.t=='m'&&editing.id==r.member_id)return '<tr><td>'+r.member_id+'</td><td><input id="en" value="'+esc(r.name)+'" placeholder="Full name" style="min-width:140px"></td><td><input id="ec" value="'+esc(r.contact)+'" placeholder="Phone or email" style="min-width:140px"></td><td>'+sBtns('saveM('+r.member_id+')')+'</td></tr>';
+  return '<tr><td>'+r.member_id+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.contact)+'</td><td>'+eBtns('edM('+r.member_id+')','delM('+r.member_id+')')+'</td></tr>'}
+function loanEdit(l){
+  var mo=data.member.map(function(m){return '<option value="'+m.member_id+'"'+(m.member_id==l.member_id?' selected':'')+'>'+esc(m.name)+'</option>'}).join('');
+  return '<tr><td>'+l.loan_id+'</td><td><select id="em" style="min-width:140px">'+mo+'</select></td><td>'+esc(l.seed_name)+'</td><td><input id="eq" type="number" min="1" value="'+l.quantity+'" style="width:90px;min-width:90px"></td><td>'+l.loan_date+'</td><td><span class="pill '+(l.return_date?'in':'out')+'">'+(l.return_date||'Out')+'</span></td><td>'+sBtns('saveL('+l.loan_id+')')+'</td></tr>'}
+function seedEdit(s,i){
+  return '<div class="seed" style="animation-delay:'+(i*60)+'ms"><input id="en" value="'+esc(s.seed_name)+'" placeholder="Seed name" style="width:100%;margin-bottom:6px"><input id="et" value="'+esc(s.seed_type)+'" placeholder="Type" style="width:100%;margin-bottom:6px"><input id="eq" type="number" min="0" value="'+s.available_quantity+'" placeholder="Quantity" style="width:100%;margin-bottom:8px"><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">'+sBtns('saveS('+s.seed_id+')')+'</div></div>'}
+function seedBtns(s){return '<div style="margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap">'+eBtns('edS('+s.seed_id+')','delS('+s.seed_id+')')+'</div>'}
+function seedCards(list,manage){if(!list.length)return '<p class="note">No seeds yet.</p>';
   var mx=Math.max.apply(null,data.seed.map(function(s){return s.available_quantity}).concat([1]));
   return '<div class="cards">'+list.map(function(s,i){var q=s.available_quantity,r=q/mx,st=q<=0?0:r<.34?1:r<.67?2:3;
-    return '<div class="seed" style="animation-delay:'+(i*60)+'ms">'+plant(st)+'<h3>'+esc(s.seed_name)+'</h3><span class="chip">'+esc(s.seed_type||'seed')+'</span><div class="gro"><i class="'+(st>0?'on':'')+'"></i><i class="'+(st>1?'on':'')+'"></i><i class="'+(st>2?'on':'')+'"></i></div><small class="note">'+(q>0?q+' packets available':'Out of stock')+'</small></div>'}).join('')+'</div>'}
+    if(manage&&editing&&editing.t=='s'&&editing.id==s.seed_id)return seedEdit(s,i);
+    return '<div class="seed" style="animation-delay:'+(i*60)+'ms">'+plant(st)+'<h3>'+esc(s.seed_name)+'</h3><span class="chip">'+esc(s.seed_type||'seed')+'</span><div class="gro"><i class="'+(st>0?'on':'')+'"></i><i class="'+(st>1?'on':'')+'"></i><i class="'+(st>2?'on':'')+'"></i></div><small class="note">'+(q>0?q+' packets available':'Out of stock')+'</small>'+(manage?seedBtns(s):'')+'</div>'}).join('')+'</div>'}
 var HP='<div class="royals"><i class="pr"></i><i class="cat"></i><b class="heart">♡</b><b class="heart">♡</b></div>';
 var GD='<svg class="gd" viewBox="0 0 220 150" aria-hidden="true"><ellipse cx="110" cy="140" rx="100" ry="8" fill="rgba(160,100,150,.25)"/><g class="sp1"><path d="M150 140V108" stroke="#7fb07f" stroke-width="3"/><ellipse cx="143" cy="112" rx="8" ry="4" fill="#8fc08f" transform="rotate(-30 143 112)"/><ellipse cx="157" cy="104" rx="8" ry="4" fill="#8fc08f" transform="rotate(30 157 104)"/></g><g class="sp2"><path d="M178 140V100" stroke="#7fb07f" stroke-width="3"/><circle cx="178" cy="95" r="7" fill="#f5a3c7"/><circle cx="178" cy="95" r="2.6" fill="#ffe6a8"/></g><g class="sp3"><path d="M200 140V120" stroke="#7fb07f" stroke-width="3"/><ellipse cx="200" cy="118" rx="7" ry="4" fill="#b9a2ee"/></g><path d="M52 40Q38 70 50 102H90Q102 70 88 40Z" fill="#f6a6c6"/><path d="M60 80H86L98 130H48Z" fill="#fff0f6" stroke="#f3a3c6" stroke-width="1.5"/><rect x="62" y="130" width="6" height="10" fill="#fbe3d4"/><rect x="78" y="130" width="6" height="10" fill="#fbe3d4"/><path d="M54 58l-10-4 9 10zM86 58l10-4-9 10z" fill="#fde7da"/><circle cx="70" cy="56" r="17" fill="#fde7da"/><path d="M53 55Q55 36 70 36Q86 36 87 55Q78 47 70 48Q61 47 53 55Z" fill="#f6a6c6"/><path d="M60 38l3-7 4 4 3-6 3 6 4-4 3 7z" fill="#e7c36f"/><g class="eyes"><ellipse cx="64" cy="58" rx="2" ry="2.8" fill="#b9487e"/><ellipse cx="77" cy="58" rx="2" ry="2.8" fill="#b9487e"/></g><circle cx="59" cy="63" r="3" fill="#f7b3c9" opacity=".6"/><circle cx="82" cy="63" r="3" fill="#f7b3c9" opacity=".6"/><path d="M66 64q4 3 8 0" stroke="#c0657f" fill="none" stroke-width="1.2"/><g class="can"><path d="M84 76L108 68" stroke="#fde7da" stroke-width="6" stroke-linecap="round"/><rect x="104" y="58" width="22" height="16" rx="4" fill="#b8d4f2"/><path d="M126 62l14-6" stroke="#b8d4f2" stroke-width="4" stroke-linecap="round"/><path d="M104 62q-9-6 0-12" fill="none" stroke="#b8d4f2" stroke-width="3"/></g><circle class="drop" cx="141" cy="62" r="2.4" fill="#8fc8f5"/><circle class="drop" cx="146" cy="64" r="2" fill="#8fc8f5" style="animation-delay:-.5s"/><circle class="drop" cx="138" cy="64" r="2.2" fill="#8fc8f5" style="animation-delay:-1s"/></svg>';
 function render(){
@@ -445,17 +468,17 @@ function render(){
       (lib?'<h3>Recent loans</h3>'+(data.loan.slice(0,5).map(function(l){return '<div class="rec"><span>'+esc(l.member_name)+' · '+esc(l.seed_name)+' ×'+l.quantity+'</span><span class="pill '+(l.return_date?'in':'out')+'">'+(l.return_date?'Returned':'Out')+'</span></div>'}).join('')||'<p class="note">No loans yet.</p>'):'<h3>Blooming now</h3>'+seedCards(data.seed.filter(function(s){return s.available_quantity>0}).slice(0,4)));
   } else if(tab=='members'&&lib){
     v='<h2>Members</h2><p class="place">The Flower Archive</p><form onsubmit="addMember(event)"><input id="n" placeholder="Full name" required><input id="c" placeholder="Phone or email"><button>Add member</button></form>'+
-      table(['ID','Name','Contact'],data.member.map(function(r){return '<tr><td>'+r.member_id+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.contact)+'</td></tr>'}).join(''),'No members yet. Add the first one above.');
+      table(['ID','Name','Contact',''],data.member.map(memberRow).join(''),'No members yet. Add the first one above.');
   } else if(tab=='seeds'){
-    v='<h2>Seed varieties</h2><p class="place">The Enchanted Greenhouse</p>'+(lib?'<form onsubmit="addSeed(event)"><input id="n" placeholder="Seed name" required><input id="t" placeholder="Type (vegetable, herb…)"><input id="q" type="number" min="0" placeholder="Quantity" required><button>Add seed</button></form>':'<p class="note">Visit a librarian to borrow seeds from the shelves below.</p>')+seedCards(data.seed);
+    v='<h2>Seed varieties</h2><p class="place">The Enchanted Greenhouse</p>'+(lib?'<form onsubmit="addSeed(event)"><input id="n" placeholder="Seed name" required><input id="t" placeholder="Type (vegetable, herb…)"><input id="q" type="number" min="0" placeholder="Quantity" required><button>Add seed</button></form>':'<p class="note">Visit a librarian to borrow seeds from the shelves below.</p>')+seedCards(data.seed,lib);
   } else if(tab=='staff'&&lib){
     v='<h2>Librarians</h2><p class="place">The Garden Observatory</p><form onsubmit="addStaff(event)"><input id="u" placeholder="New username" required><input id="p" type="password" placeholder="Password (6+ characters)" required><button>Add librarian</button></form>'+
       table(['Username'],data.staff.map(function(r){return '<tr><td>'+esc(r.username)+'</td></tr>'}).join(''),'');
   } else if(lib){
     var mo=data.member.map(function(m){return '<option value="'+m.member_id+'">'+esc(m.name)+'</option>'}).join('');
     var so=data.seed.filter(function(s){return s.available_quantity>0}).map(function(s){return '<option value="'+s.seed_id+'">'+esc(s.seed_name)+' ('+s.available_quantity+' left)</option>'}).join('');
-    var rows=data.loan.map(function(l){
-      return '<tr><td>'+l.loan_id+'</td><td>'+esc(l.member_name)+'</td><td>'+esc(l.seed_name)+'</td><td>'+l.quantity+'</td><td>'+l.loan_date+'</td><td><span class="pill '+(l.return_date?'in':'out')+'">'+(l.return_date||'Out')+'</span></td><td>'+(l.return_date?'':'<button class="sm" onclick="ret('+l.loan_id+')">Mark returned</button>')+'</td></tr>'}).join('');
+    var rows=data.loan.map(function(l){if(editing&&editing.t=='l'&&editing.id==l.loan_id)return loanEdit(l);
+      return '<tr><td>'+l.loan_id+'</td><td>'+esc(l.member_name)+'</td><td>'+esc(l.seed_name)+'</td><td>'+l.quantity+'</td><td>'+l.loan_date+'</td><td><span class="pill '+(l.return_date?'in':'out')+'">'+(l.return_date||'Out')+'</span></td><td>'+(l.return_date?'':'<button class="sm" onclick="ret('+l.loan_id+')">Mark returned</button> ')+eBtns('edL('+l.loan_id+')','delL('+l.loan_id+')')+'</td></tr>'}).join('');
     v='<h2>Seed loans</h2><p class="place">The Royal Garden Journal</p><form onsubmit="addLoan(event)"><select id="m" required><option value="">Member</option>'+mo+'</select><select id="s" required><option value="">Seed</option>'+so+'</select><input id="q" type="number" min="1" placeholder="Quantity" required><button>Record loan</button></form>'+
       table(['Loan','Member','Seed','Qty','Loaned','Returned',''],rows,'No loans yet. Add a member and a seed first, then record a loan.');
   }
@@ -465,7 +488,7 @@ function render(){
   try{var j=await api('/api/me');user=j.user;role=j.role||'';hasStaff=j.hasStaff;if(user)await load()}catch(e){}
   render();
   setInterval(function(){var a=document.activeElement&&document.activeElement.tagName;
-    if(user&&a!='INPUT'&&a!='SELECT'){load().then(render).catch(function(){})}},10000);
+    if(user&&!editing&&a!='INPUT'&&a!='SELECT'){load().then(render).catch(function(){})}},10000);
 })();
 (function(){var m=document.querySelector('main');if(!m)return;
 function bl(x,y,r){var o='';for(var a=0;a<5;a++)o+='<circle cx="'+(x+Math.cos(a*1.257)*r*.62).toFixed(1)+'" cy="'+(y+Math.sin(a*1.257)*r*.62).toFixed(1)+'" r="'+(r*.55).toFixed(1)+'" fill="#ffb3d6" stroke="#f06aa6" stroke-width=".6"/>';return o+'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.3).toFixed(1)+'" fill="#ffd66b"/>'}
@@ -759,6 +782,66 @@ async function handleApi(req, env, url) {
       await db.prepare('UPDATE seed_variety SET available_quantity = available_quantity + ? WHERE seed_id = ?').bind(q, s).run();
       return fail('Could not record the loan.');
     }
+    return json({ ok: true });
+  }
+  let mt;
+  if (req.method === 'POST' && (mt = path.match(/^\/api\/(members|seeds|loans)\/(\d+)\/(update|delete)$/))) {
+    const kind = mt[1], id = parseInt(mt[2], 10), op = mt[3];
+    if (kind === 'members') {
+      if (op === 'update') {
+        const name = String(body.name || '').trim().slice(0, 100);
+        if (!name) return fail('Name is required.');
+        const res = await db.prepare('UPDATE member SET name = ?, contact = ? WHERE member_id = ?')
+          .bind(name, String(body.contact || '').trim().slice(0, 100), id).run();
+        if (!res.meta.changes) return fail('Member not found.', 404);
+        return json({ ok: true });
+      }
+      const out = await db.prepare('SELECT COUNT(*) AS n FROM seed_loan WHERE member_id = ? AND return_date IS NULL').bind(id).first();
+      if (out.n > 0) return fail('This member still has seeds on loan. Mark them returned first.');
+      await db.batch([
+        db.prepare('DELETE FROM seed_loan WHERE member_id = ?').bind(id),
+        db.prepare('DELETE FROM member WHERE member_id = ?').bind(id),
+      ]);
+      return json({ ok: true });
+    }
+    if (kind === 'seeds') {
+      if (op === 'update') {
+        const name = String(body.seed_name || '').trim().slice(0, 100);
+        if (!name) return fail('Seed name is required.');
+        const qty = Math.max(0, parseInt(body.qty, 10) || 0);
+        const res = await db.prepare('UPDATE seed_variety SET seed_name = ?, seed_type = ?, available_quantity = ? WHERE seed_id = ?')
+          .bind(name, String(body.seed_type || '').trim().slice(0, 50), qty, id).run();
+        if (!res.meta.changes) return fail('Seed not found.', 404);
+        return json({ ok: true });
+      }
+      const out = await db.prepare('SELECT COUNT(*) AS n FROM seed_loan WHERE seed_id = ? AND return_date IS NULL').bind(id).first();
+      if (out.n > 0) return fail('This seed is still on loan. Mark the loans returned first.');
+      await db.batch([
+        db.prepare('DELETE FROM seed_loan WHERE seed_id = ?').bind(id),
+        db.prepare('DELETE FROM seed_variety WHERE seed_id = ?').bind(id),
+      ]);
+      return json({ ok: true });
+    }
+    // loans
+    const loan = await db.prepare('SELECT * FROM seed_loan WHERE loan_id = ?').bind(id).first();
+    if (!loan) return fail('Loan not found.', 404);
+    if (op === 'update') {
+      const m = parseInt(body.member_id, 10), q = parseInt(body.quantity, 10);
+      if (!m || !(q >= 1)) return fail('Choose a member and a quantity of at least 1.');
+      if (!(await db.prepare('SELECT 1 FROM member WHERE member_id = ?').bind(m).first())) return fail('Member not found.');
+      const diff = q - loan.quantity;
+      if (!loan.return_date && diff !== 0) {
+        const upd = await db.prepare('UPDATE seed_variety SET available_quantity = available_quantity - ? WHERE seed_id = ? AND available_quantity - ? >= 0')
+          .bind(diff, loan.seed_id, diff).run();
+        if (!upd.meta.changes) return fail('Not enough seeds available for that quantity.');
+      }
+      await db.prepare('UPDATE seed_loan SET member_id = ?, quantity = ? WHERE loan_id = ?').bind(m, q, id).run();
+      return json({ ok: true });
+    }
+    const stmts = [];
+    if (!loan.return_date) stmts.push(db.prepare('UPDATE seed_variety SET available_quantity = available_quantity + ? WHERE seed_id = ?').bind(loan.quantity, loan.seed_id));
+    stmts.push(db.prepare('DELETE FROM seed_loan WHERE loan_id = ?').bind(id));
+    await db.batch(stmts);
     return json({ ok: true });
   }
   const r = path.match(/^\/api\/loans\/(\d+)\/return$/);
